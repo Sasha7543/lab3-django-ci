@@ -1,0 +1,143 @@
+:root {
+  --brand: #136f63;
+  --brand-dark: #0d3b3e;
+  --accent: #f2b84b;
+  --ink: #1e2528;
+  --muted: #66767a;
+  --soft: #f4f8f7;
+}
+
+body {
+  color: var(--ink);
+  background: #ffffff;
+}
+
+.hero-section {
+  background: linear-gradient(135deg, #e9f7f4 0%, #fff7e6 100%);
+  border-bottom: 1px solid #dce8e6;
+}
+
+.eyebrow {
+  color: var(--brand);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-bottom: 0.45rem;
+  text-transform: uppercase;
+}
+
+.section-heading {
+  max-width: 720px;
+  margin-bottom: 2rem;
+}
+
+.section-heading h1,
+.section-heading h2,
+.narrow-content h1 {
+  font-weight: 800;
+}
+
+.narrow-content {
+  max-width: 760px;
+}
+
+.btn-primary {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+}
+
+.metric-panel,
+.service-card,
+.case-card,
+.form-panel,
+.stat-card,
+.contact-box {
+  background: #ffffff;
+  border: 1px solid #dfe8e6;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(13, 59, 62, 0.08);
+}
+
+.metric-panel {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.metric-panel div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #edf1f0;
+  padding-bottom: 1rem;
+}
+
+.metric-panel div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.metric-panel strong {
+  color: var(--brand-dark);
+  font-size: 2.4rem;
+}
+
+.metric-panel span,
+.text-muted {
+  color: var(--muted) !important;
+}
+
+.service-card,
+.case-card,
+.form-panel,
+.contact-box {
+  padding: 1.5rem;
+}
+
+.service-card h2,
+.service-card h3,
+.case-card h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.service-card a {
+  color: var(--brand-dark);
+  font-weight: 700;
+}
+
+.price {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.stat-card {
+  padding: 1.2rem;
+}
+
+.stat-card span {
+  color: var(--muted);
+  display: block;
+}
+
+.stat-card strong {
+  color: var(--brand-dark);
+  display: block;
+  font-size: 2rem;
+}
+
+.table {
+  background: #ffffff;
+  border: 1px solid #dfe8e6;
+}
+
+footer {
+  background: var(--soft);
+}

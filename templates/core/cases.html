@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Кейси - NovaTech Solutions{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+  <div class="section-heading">
+    <p class="eyebrow">Досвід</p>
+    <h1>Кейси клієнтів</h1>
+  </div>
+  <div class="row g-4">
+    {% for case in cases %}
+      <div class="col-md-6">
+        <article class="case-card h-100">
+          <p class="eyebrow">{{ case.industry }}</p>
+          <h2>{{ case.title }}</h2>
+          <p class="text-muted">{{ case.client_name }}{% if case.service %} · {{ case.service.title }}{% endif %}</p>
+          <p>{{ case.result }}</p>
+        </article>
+      </div>
+    {% empty %}
+      <p>Кейси можна додати через Django Admin.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}CRM - NovaTech Solutions{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+  <div class="section-heading">
+    <p class="eyebrow">Внутрішня система</p>
+    <h1>CRM заявок</h1>
+  </div>
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="stat-card">
+        <span>Нові</span>
+        <strong>{{ new_requests }}</strong>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card">
+        <span>В роботі</span>
+        <strong>{{ in_progress_requests }}</strong>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card">
+        <span>Успішні</span>
+        <strong>{{ won_requests }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Компанія</th>
+          <th>Контакт</th>
+          <th>Послуга</th>
+          <th>Статус</th>
+          <th>Дата</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in recent_requests %}
+          <tr>
+            <td>{{ item.company }}</td>
+            <td>{{ item.full_name }}<br><span class="text-muted">{{ item.email }}</span></td>
+            <td>{% if item.service %}{{ item.service.title }}{% else %}Не обрано{% endif %}</td>
+            <td>{{ item.get_status_display }}</td>
+            <td>{{ item.created_at|date:"d.m.Y H:i" }}</td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5">Заявок поки немає.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}{{ service.title }} - NovaTech Solutions{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+  <div class="narrow-content">
+    <p class="eyebrow">Послуга</p>
+    <h1>{{ service.title }}</h1>
+    <p class="lead">{{ service.short_description }}</p>
+    <p>{{ service.description }}</p>
+    <p class="price fs-5">Вартість стартує від {{ service.price_from }} грн</p>
+    <a href="{% url 'contact' %}" class="btn btn-primary">Замовити консультацію</a>
+  </div>
+</section>
+{% endblock %}

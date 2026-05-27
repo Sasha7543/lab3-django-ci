@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}NovaTech Solutions - цифрові рішення для бізнесу{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="container py-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <p class="eyebrow">Середня компанія з повним циклом впровадження</p>
+        <h1 class="display-5 fw-bold">NovaTech Solutions</h1>
+        <p class="lead mt-3">Розробляємо CRM-процеси, аналітичні панелі та системи підтримки клієнтів для компаній, які ростуть і потребують порядку в операціях.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a href="{% url 'services' %}" class="btn btn-primary btn-lg">Переглянути послуги</a>
+          <a href="{% url 'contact' %}" class="btn btn-outline-dark btn-lg">Залишити заявку</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="metric-panel">
+          <div>
+            <strong>{{ cases_count }}</strong>
+            <span>опубліковані кейси</span>
+          </div>
+          <div>
+            <strong>{{ requests_count }}</strong>
+            <span>заявки в CRM</span>
+          </div>
+          <div>
+            <strong>3</strong>
+            <span>ключові напрями послуг</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="section-heading">
+    <p class="eyebrow">Що робимо</p>
+    <h2>Пропозиції послуг</h2>
+  </div>
+  <div class="row g-4">
+    {% for service in featured_services %}
+      <div class="col-md-4">
+        <article class="service-card h-100">
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.short_description }}</p>
+          <p class="price">від {{ service.price_from }} грн</p>
+          <a href="{{ service.get_absolute_url }}">Детальніше</a>
+        </article>
+      </div>
+    {% empty %}
+      <p>Послуги можна додати через Django Admin.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
