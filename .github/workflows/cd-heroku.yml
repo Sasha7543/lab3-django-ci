@@ -54,10 +54,6 @@ jobs:
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
-    environment:
-      name: heroku
-      url: https://${{ secrets.HEROKU_APP_NAME }}.herokuapp.com
-
     env:
       HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
       HEROKU_APP_NAME: ${{ secrets.HEROKU_APP_NAME }}
