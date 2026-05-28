@@ -54,6 +54,61 @@ docker compose up --build
 5. Запуск застосунку через Docker Compose.
 6. Перевірка доступності тестового сервера.
 
+## Лабораторна робота №4: Continuous Deployment на Heroku
+
+Для лабораторної №4 проєкт розширено до CI/CD pipeline:
+
+- `build` job встановлює залежності, запускає модульні тести та перевіряє production static build.
+- `deploy` job запускається після успішного `build` і розгортає застосунок на Heroku.
+- Для pull request передбачена можливість `merge-to-main` після успішних тестів, якщо PR має label `auto-merge`.
+
+Основні файли лабораторної №4:
+
+- `.github/workflows/cd-heroku.yml` - GitHub Actions workflow для build та deploy.
+- `Procfile` - команди запуску Django-застосунку на Heroku.
+- `.python-version` - версія Python для Heroku.
+- `.env.example` - приклад змінних середовища.
+- `requirements.txt` - залежності для Heroku: `gunicorn`, `whitenoise`, `dj-database-url`, `psycopg`.
+
+### Налаштування Heroku
+
+Створіть застосунок у Heroku Dashboard або через Heroku CLI:
+
+```powershell
+heroku create your-heroku-app-name
+```
+
+За потреби додайте Heroku Postgres:
+
+```powershell
+heroku addons:create heroku-postgresql:essential-0 --app your-heroku-app-name
+```
+
+У GitHub відкрийте:
+
+```text
+Settings -> Secrets and variables -> Actions -> New repository secret
+```
+
+Додайте secrets:
+
+```text
+HEROKU_API_KEY
+HEROKU_APP_NAME
+HEROKU_EMAIL
+DJANGO_SECRET_KEY
+```
+
+Після додавання secrets кожен push у `main` буде запускати:
+
+1. build;
+2. модульні тести;
+3. static build;
+4. deploy на Heroku;
+5. перевірку доступності розгорнутого сайту.
+
+Якщо Heroku secrets ще не додані, workflow не падає: `build` проходить, а `deploy` коректно пропускається з поясненням.
+
 ## Швидкий показ викладачу
 
 Якщо проєкт уже відкритий у цій папці, для тестів запускайте:
