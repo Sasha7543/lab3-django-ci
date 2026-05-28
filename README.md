@@ -1,4 +1,7 @@
-# Lab 3: Django CI Pipeline
+# Лабораторна робота №3: Django CI Pipeline
+
+Автор: Sasha7543  
+GitHub: https://github.com/Sasha7543
 
 Стандартний рівень лабораторної роботи №3 з дисципліни неперервної інтеграції та розгортання ПЗ.
 

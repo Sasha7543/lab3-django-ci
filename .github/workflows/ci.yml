@@ -1,4 +1,4 @@
-name: Django CI
+name: Лабораторна 3 - Django CI
 
 on:
   push:
@@ -8,39 +8,40 @@ on:
 
 jobs:
   test-build-deploy:
+    name: Тестування, збірка та запуск
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Завантаження коду з репозиторію
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Налаштування Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
 
-      - name: Install dependencies
+      - name: Встановлення залежностей
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
-      - name: Run Django tests
+      - name: Запуск тестів Django
         run: python manage.py test
 
-      - name: Build Docker image
+      - name: Збірка Docker-образу
         run: docker build -t novatech-lab3 .
 
-      - name: Start test server with Docker Compose
+      - name: Запуск тестового сервера через Docker Compose
         run: docker compose up -d --build
 
-      - name: Check deployed test server
+      - name: Перевірка доступності тестового сервера
         run: |
           sleep 10
           curl --fail http://127.0.0.1:8000/
 
-      - name: Run tests inside container
+      - name: Запуск тестів всередині контейнера
         run: docker compose exec -T web python manage.py test
 
-      - name: Stop Docker Compose
+      - name: Зупинка Docker Compose
         if: always()
         run: docker compose down
