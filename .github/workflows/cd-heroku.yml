@@ -59,6 +59,9 @@ jobs:
       HEROKU_APP_NAME: ${{ secrets.HEROKU_APP_NAME }}
       HEROKU_EMAIL: ${{ secrets.HEROKU_EMAIL }}
       DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
+      DJANGO_SUPERUSER_USERNAME: ${{ secrets.DJANGO_SUPERUSER_USERNAME }}
+      DJANGO_SUPERUSER_EMAIL: ${{ secrets.DJANGO_SUPERUSER_EMAIL }}
+      DJANGO_SUPERUSER_PASSWORD: ${{ secrets.DJANGO_SUPERUSER_PASSWORD }}
 
     steps:
       - name: Завантаження коду з репозиторію
@@ -86,6 +89,8 @@ jobs:
       - name: Налаштування Heroku config vars
         if: steps.heroku_secrets.outputs.ready == 'true'
         run: |
+          ADMIN_USERNAME="${DJANGO_SUPERUSER_USERNAME:-admin}"
+          ADMIN_EMAIL="${DJANGO_SUPERUSER_EMAIL:-admin@example.com}"
           heroku config:set \
             DJANGO_SECRET_KEY="$DJANGO_SECRET_KEY" \
             DJANGO_DEBUG="0" \
@@ -93,6 +98,13 @@ jobs:
             DJANGO_CSRF_TRUSTED_ORIGINS="https://$HEROKU_APP_NAME.herokuapp.com,https://*.herokuapp.com" \
             HEROKU_APP_NAME="$HEROKU_APP_NAME" \
             --app "$HEROKU_APP_NAME"
+          if [ -n "$DJANGO_SUPERUSER_PASSWORD" ]; then
+            heroku config:set \
+              DJANGO_SUPERUSER_USERNAME="$ADMIN_USERNAME" \
+              DJANGO_SUPERUSER_EMAIL="$ADMIN_EMAIL" \
+              DJANGO_SUPERUSER_PASSWORD="$DJANGO_SUPERUSER_PASSWORD" \
+              --app "$HEROKU_APP_NAME"
+          fi
 
       - name: Розгортання застосунку на Heroku
         if: steps.heroku_secrets.outputs.ready == 'true'
