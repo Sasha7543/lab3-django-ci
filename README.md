@@ -50,3 +50,63 @@ docker compose up --build
 4. Збірка Docker-образу.
 5. Запуск застосунку через Docker Compose.
 6. Перевірка доступності тестового сервера.
+
+## Швидкий показ викладачу
+
+Якщо проєкт уже відкритий у цій папці, для тестів запускайте:
+
+```powershell
+.\.venv\Scripts\python.exe manage.py test
+```
+
+Очікуваний результат:
+
+```text
+Ran 6 tests
+OK
+```
+
+Запуск сайту локально:
+
+```powershell
+.\.venv\Scripts\python.exe manage.py runserver
+```
+
+Після запуску відкрити:
+
+- сайт: http://127.0.0.1:8000/
+- послуги: http://127.0.0.1:8000/services/
+- кейси: http://127.0.0.1:8000/cases/
+- контакти: http://127.0.0.1:8000/contact/
+- CRM: http://127.0.0.1:8000/crm/
+- Django Admin: http://127.0.0.1:8000/admin/
+
+Локальний демонстраційний адміністратор:
+
+```text
+login: admin
+password: admin12345
+```
+
+Якщо потрібно підготувати проєкт після нового клонування:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py migrate
+$env:DJANGO_SUPERUSER_PASSWORD='admin12345'
+.\.venv\Scripts\python.exe manage.py createsuperuser --noinput --username admin --email admin@example.com
+```
+
+Показ Docker, якщо Docker Desktop встановлений:
+
+```powershell
+docker compose up --build
+```
+
+Якщо Docker локально не встановлений, це не означає, що Docker-частина не виконана. Потрібно показати вкладку Actions у GitHub: workflow `Django CI` автоматично збирає Docker-образ, запускає застосунок через Docker Compose, перевіряє сервер і запускає тести всередині контейнера.
+
+Посилання для захисту:
+
+- репозиторій: https://github.com/Sasha7543/lab3-django-ci
+- GitHub Actions: https://github.com/Sasha7543/lab3-django-ci/actions
