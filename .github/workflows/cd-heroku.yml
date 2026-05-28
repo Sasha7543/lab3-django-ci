@@ -89,8 +89,8 @@ jobs:
           heroku config:set \
             DJANGO_SECRET_KEY="$DJANGO_SECRET_KEY" \
             DJANGO_DEBUG="0" \
-            DJANGO_ALLOWED_HOSTS="$HEROKU_APP_NAME.herokuapp.com,localhost,127.0.0.1" \
-            DJANGO_CSRF_TRUSTED_ORIGINS="https://$HEROKU_APP_NAME.herokuapp.com" \
+            DJANGO_ALLOWED_HOSTS="$HEROKU_APP_NAME.herokuapp.com,.herokuapp.com,localhost,127.0.0.1" \
+            DJANGO_CSRF_TRUSTED_ORIGINS="https://$HEROKU_APP_NAME.herokuapp.com,https://*.herokuapp.com" \
             HEROKU_APP_NAME="$HEROKU_APP_NAME" \
             --app "$HEROKU_APP_NAME"
 
@@ -105,7 +105,8 @@ jobs:
       - name: Перевірка розгорнутого застосунку
         if: steps.heroku_secrets.outputs.ready == 'true'
         run: |
-          APP_URL="https://$HEROKU_APP_NAME.herokuapp.com/"
+          APP_URL="$(heroku apps:info --json --app "$HEROKU_APP_NAME" | python -c "import json,sys; print(json.load(sys.stdin)['app']['web_url'])")"
+          echo "Перевірка URL: $APP_URL"
           for i in 1 2 3 4 5 6 7 8 9 10; do
             curl --fail "$APP_URL" && exit 0
             sleep 10
