@@ -1,9 +1,9 @@
-# Лабораторна робота №3: Django CI Pipeline
+# Лабораторна робота №4: Неперервне розгортання на Heroku
 
-Автор: Sasha7543  
+Виконав: Sasha7543  
 GitHub: https://github.com/Sasha7543
 
-Стандартний рівень лабораторної роботи №3 з дисципліни неперервної інтеграції та розгортання ПЗ.
+Лабораторна робота з теми розробки веб-застосунків із використанням принципів і інструментів Continuous Deployment.
 
 Проєкт: сайт середньої компанії `NovaTech Solutions` із навігацією, каталогом послуг, кейсами, контактною формою та базовою CRM-системою для обробки клієнтських заявок.
 
@@ -14,7 +14,7 @@ GitHub: https://github.com/Sasha7543
 - Налаштована Django Admin-panel.
 - Автоматичні тести для сторінок, форм, моделей і захищеного CRM-розділу.
 - Dockerfile та docker-compose для контейнерного запуску.
-- GitHub Actions workflow для CI: завантаження коду, встановлення залежностей, запуск тестів, збірка Docker-образу, запуск контейнера і перевірка тестового сервера.
+- GitHub Actions workflow для CI/CD: завантаження коду, встановлення залежностей, запуск тестів, збірка, налаштування середовища та розгортання на Heroku.
 
 ## Локальний запуск
 
@@ -43,7 +43,7 @@ docker compose up --build
 
 Після запуску застосунок буде доступний за адресою `http://127.0.0.1:8000/`.
 
-## CI Pipeline
+## CI Pipeline лабораторної №3
 
 Файл `.github/workflows/ci.yml` виконує такі етапи:
 
@@ -54,7 +54,7 @@ docker compose up --build
 5. Запуск застосунку через Docker Compose.
 6. Перевірка доступності тестового сервера.
 
-## Лабораторна робота №4: Continuous Deployment на Heroku
+## CD Pipeline лабораторної №4
 
 Для лабораторної №4 проєкт розширено до CI/CD pipeline:
 
@@ -70,7 +70,7 @@ docker compose up --build
 - `.env.example` - приклад змінних середовища.
 - `requirements.txt` - залежності для Heroku: `gunicorn`, `whitenoise`, `dj-database-url`, `psycopg`.
 
-### Налаштування Heroku
+## Налаштування Heroku
 
 Створіть застосунок у Heroku Dashboard або через Heroku CLI:
 
@@ -99,7 +99,7 @@ HEROKU_EMAIL
 DJANGO_SECRET_KEY
 ```
 
-Після додавання secrets кожен push у `main` буде запускати:
+Після додавання secrets кожен push у `main` запускає:
 
 1. build;
 2. модульні тести;
@@ -107,64 +107,9 @@ DJANGO_SECRET_KEY
 4. deploy на Heroku;
 5. перевірку доступності розгорнутого сайту.
 
-Якщо Heroku secrets ще не додані, workflow не падає: `build` проходить, а `deploy` коректно пропускається з поясненням.
+Якщо Heroku secrets ще не додані, workflow не падає: `build` проходить, а `deploy` коректно пропускається з поясненням. Після додавання secrets job `deploy` виконує реальне розгортання застосунку на Heroku.
 
-## Швидкий показ викладачу
+## Посилання
 
-Якщо проєкт уже відкритий у цій папці, для тестів запускайте:
-
-```powershell
-.\.venv\Scripts\python.exe manage.py test
-```
-
-Очікуваний результат:
-
-```text
-Ran 6 tests
-OK
-```
-
-Запуск сайту локально:
-
-```powershell
-.\.venv\Scripts\python.exe manage.py runserver
-```
-
-Після запуску відкрити:
-
-- сайт: http://127.0.0.1:8000/
-- послуги: http://127.0.0.1:8000/services/
-- кейси: http://127.0.0.1:8000/cases/
-- контакти: http://127.0.0.1:8000/contact/
-- CRM: http://127.0.0.1:8000/crm/
-- Django Admin: http://127.0.0.1:8000/admin/
-
-Локальний демонстраційний адміністратор:
-
-```text
-login: admin
-password: admin12345
-```
-
-Якщо потрібно підготувати проєкт після нового клонування:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe manage.py migrate
-$env:DJANGO_SUPERUSER_PASSWORD='admin12345'
-.\.venv\Scripts\python.exe manage.py createsuperuser --noinput --username admin --email admin@example.com
-```
-
-Показ Docker, якщо Docker Desktop встановлений:
-
-```powershell
-docker compose up --build
-```
-
-Якщо Docker локально не встановлений, це не означає, що Docker-частина не виконана. Потрібно показати вкладку Actions у GitHub: workflow `Django CI` автоматично збирає Docker-образ, запускає застосунок через Docker Compose, перевіряє сервер і запускає тести всередині контейнера.
-
-Посилання для захисту:
-
-- репозиторій: https://github.com/Sasha7543/lab3-django-ci
+- Репозиторій: https://github.com/Sasha7543/lab3-django-ci
 - GitHub Actions: https://github.com/Sasha7543/lab3-django-ci/actions
